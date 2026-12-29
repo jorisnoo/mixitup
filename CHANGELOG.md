@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.1.0] - 2026-12-29
+
+### Breaking
+
+- Requires Node.js 26 for installation and builds, as declared in `engines`. Browser support is unchanged.
+
+### Fixed
+
+- Inserting or removing items while a sort is active no longer changes the default order. Switching back to it keeps the original positions, including after queued appends.
+- Totals are correct straight after a removal, in the returned state, `onMixEnd` and `getState()`.
+- A dataset update that fails, for example because of a duplicate ID or a renderer error, leaves the grid and its data unchanged, so a corrected update can be retried.
+- `render.target` now reports a clear error when it returns markup without an element. Renderers that take elements from a detached pool no longer give two records the same element.
+
 ## [4.0.2] - 2026-11-19
 
 ### Fixed
