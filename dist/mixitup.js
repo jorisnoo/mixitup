@@ -105,12 +105,12 @@ function u() {
 	};
 }
 // src/config/templates.ts
-function d() {
+function ee() {
 	return {};
 }
 // src/config/defaults.ts
-function f() {
-	let f = {
+function d() {
+	let d = {
 		animation: Object.seal(e()),
 		behavior: Object.seal(t()),
 		callbacks: Object.seal(n()),
@@ -122,12 +122,12 @@ function f() {
 		load: Object.seal(c()),
 		render: Object.seal(l()),
 		selectors: Object.seal(u()),
-		templates: Object.seal(d())
+		templates: Object.seal(ee())
 	};
-	return Object.seal(f);
+	return Object.seal(d);
 }
 // src/operation.ts
-function p() {
+function f() {
 	return {
 		id: "",
 		args: [],
@@ -174,7 +174,7 @@ function p() {
 	};
 }
 // src/internal/queue-item.ts
-function m() {
+function p() {
 	return {
 		args: [],
 		instruction: null,
@@ -184,7 +184,7 @@ function m() {
 	};
 }
 // src/internal/user-instruction.ts
-function h() {
+function m() {
 	return {
 		command: {},
 		animate: !1,
@@ -192,14 +192,14 @@ function h() {
 	};
 }
 // src/types/commands.ts
-function ee() {
+function te() {
 	return {
 		selector: "",
 		collection: null,
 		action: "show"
 	};
 }
-function g() {
+function h() {
 	return {
 		sortString: "",
 		attribute: "",
@@ -208,7 +208,7 @@ function g() {
 		next: null
 	};
 }
-function te() {
+function ne() {
 	return {
 		index: 0,
 		collection: [],
@@ -216,19 +216,19 @@ function te() {
 		sibling: null
 	};
 }
-function ne() {
+function re() {
 	return {
 		targets: [],
 		collection: []
 	};
 }
-function re() {
+function ie() {
 	return { dataset: null };
 }
-function _() {
+function g() {
 	return { containerClassName: "" };
 }
-function v() {
+function _() {
 	return {
 		filter: null,
 		sort: null,
@@ -238,7 +238,7 @@ function v() {
 	};
 }
 // src/features.ts
-var y = {
+var v = {
 	boxSizingProp: "boxSizing",
 	transformProp: "transform",
 	transformRule: "transform",
@@ -264,29 +264,29 @@ var y = {
 	]
 };
 // src/helpers.ts
-function b(e) {
+function y(e) {
 	if (typeof e != "object" || !e) return !1;
 	let t = Object.getPrototypeOf(e);
 	return t === null || t === Object.prototype || Object.getPrototypeOf(t) === null && Object.prototype.hasOwnProperty.call(t, "constructor") && typeof t.constructor == "function" && Function.prototype.toString.call(t.constructor) === Function.prototype.toString.call(Object);
 }
-function x(e) {
+function b(e) {
 	return !(Symbol.toStringTag in e) && Object.prototype.toString.call(e) === "[object Date]";
 }
-function S(e, t, n = !1, r = !1) {
+function x(e, t, n = !1, r = !1) {
 	if (!t) return e;
 	try {
 		for (let i of Object.keys(t)) {
 			if (i === "__proto__" || i === "constructor" || i === "prototype") continue;
 			let a = t[i];
-			n && b(a) ? (Object.prototype.hasOwnProperty.call(e, i) && b(e[i]) || (e[i] = {}), S(e[i], a, !0, r)) : e[i] = n && Array.isArray(a) ? a.slice() : a;
+			n && y(a) ? (Object.prototype.hasOwnProperty.call(e, i) && y(e[i]) || (e[i] = {}), x(e[i], a, !0, r)) : e[i] = n && Array.isArray(a) ? a.slice() : a;
 		}
 	} catch (t) {
-		if (r) ie(t, e);
+		if (r) ae(t, e);
 		else throw t;
 	}
 	return e;
 }
-function ie(e, t) {
+function ae(e, t) {
 	let n = /property "?(\w*)"?[,:] object/i;
 	if (e instanceof TypeError) {
 		let r = n.exec(e.message);
@@ -305,7 +305,7 @@ function ie(e, t) {
 	}
 	throw e;
 }
-function C(e) {
+function S(e) {
 	let t = /\${([\w]*)}/g, n = {}, r;
 	for (; r = t.exec(e);) n[r[1]] = RegExp("\\${" + r[1] + "}", "g");
 	return (t) => {
@@ -315,53 +315,53 @@ function C(e) {
 		return r;
 	};
 }
-function ae(e, t) {
+function oe(e, t) {
 	let n = 0, r = e.previousElementSibling;
 	for (; r !== null;) (!t || r.matches(t)) && ++n, r = r.previousElementSibling;
 	return n;
 }
-function w(e) {
+function C(e) {
 	return e.toLowerCase().replace(/([_-][a-z])/g, (e) => e.toUpperCase().replace(/[_-]/, ""));
 }
-function T(e) {
-	let t = w(e);
+function w(e) {
+	let t = C(e);
 	return t.charAt(0).toUpperCase() + t.slice(1);
 }
-function E(e) {
+function T(e) {
 	return e.replace(/([A-Z])/g, "-$1").replace(/^-/, "").toLowerCase();
 }
-function D(e, t) {
+function E(e, t) {
 	let n = (t ?? e?.ownerDocument)?.defaultView;
 	return n?.HTMLElement && e instanceof n.HTMLElement || e?.nodeType === 1 && typeof e.nodeName == "string";
 }
-function oe(e, t) {
+function se(e, t) {
 	t ||= window.document;
 	let n = t.createDocumentFragment(), r = t.createElement("div");
 	for (r.innerHTML = e.trim(); r.firstChild;) n.appendChild(r.firstChild);
 	return n;
 }
-function O(e) {
+function D(e) {
 	let t;
 	for (; e && e.nodeName === "#text";) t = e, e = e.previousSibling, t.parentElement?.removeChild(t);
 }
-function k(e, t) {
+function O(e, t) {
 	let n = e.length;
 	if (n !== t.length) return !1;
 	for (; n--;) if (e[n] !== t[n]) return !1;
 	return !0;
 }
-function A(e, t) {
+function k(e, t) {
 	if (e === t) return !0;
 	if (e === null || t === null || typeof e != "object" || typeof t != "object") return !1;
 	if (Array.isArray(e) || Array.isArray(t)) {
 		if (!Array.isArray(e) || !Array.isArray(t) || e.length !== t.length) return !1;
-	} else if (!b(e) || !b(t)) return x(e) && x(t) && Date.prototype.getTime.call(e) === Date.prototype.getTime.call(t);
+	} else if (!y(e) || !y(t)) return b(e) && b(t) && Date.prototype.getTime.call(e) === Date.prototype.getTime.call(t);
 	let n = Object.keys(e);
 	if (n.length !== Object.keys(t).length) return !1;
-	for (let r of n) if (!Object.prototype.hasOwnProperty.call(t, r) || !A(e[r], t[r])) return !1;
+	for (let r of n) if (!Object.prototype.hasOwnProperty.call(t, r) || !k(e[r], t[r])) return !1;
 	return !0;
 }
-function se(e) {
+function ce(e) {
 	let t = e.slice(), n = t.length, r = n;
 	for (; r--;) {
 		let e = ~~(Math.random() * n), i = t[r];
@@ -369,18 +369,18 @@ function se(e) {
 	}
 	return t;
 }
-function ce(e, t) {
+function le(e, t) {
 	return e ? Array.from(e.querySelectorAll(":scope > " + t)) : [];
 }
-function j(e) {
+function A(e) {
 	let t = [];
 	for (let n = 0; n < e.length; n++) e[n] !== "" && t.push(e[n]);
 	return t;
 }
-function M() {
+function j() {
 	return ("00000" + (Math.random() * 16777216 | 0).toString(16)).substr(-6).toUpperCase();
 }
-function N(e = document) {
+function M(e = document) {
 	let t = e.defaultView;
 	return {
 		scrollTop: t?.pageYOffset ?? e.documentElement.scrollTop,
@@ -391,16 +391,16 @@ function N(e = document) {
 		viewportWidth: e.documentElement.clientWidth
 	};
 }
-function P(e) {
+function N(e) {
 	if (e.offsetParent) return !0;
 	let t = e.ownerDocument.defaultView?.getComputedStyle(e);
 	return t?.position === "fixed" && t.visibility !== "hidden" && t.opacity !== "0";
 }
-function F(e, t, n) {
+function P(e, t, n) {
 	let r = "";
-	return r += e.block, r.length && (r += e.delineatorElement), r += e["element" + T(t)], n && (r.length && (r += e.delineatorModifier), r += n), r;
+	return r += e.block, r.length && (r += e.delineatorElement), r += e["element" + w(t)], n && (r.length && (r += e.delineatorModifier), r += n), r;
 }
-function le(e, t) {
+function ue(e, t) {
 	let n = t.split(".");
 	if (!t) return e;
 	let r = e;
@@ -411,7 +411,7 @@ function le(e, t) {
 	return r === void 0 ? null : r;
 }
 // src/messages.ts
-var I = {
+var F = {
 	ERROR_FACTORY_INVALID_CONTAINER: "[MixItUp] An invalid selector or element reference was passed to the mixitup factory function",
 	ERROR_FACTORY_CONTAINER_NOT_FOUND: "[MixItUp] The provided selector yielded no container element",
 	ERROR_CONFIG_INVALID_ANIMATION_EFFECTS: "[MixItUp] Invalid value for `animation.effects`",
@@ -427,6 +427,7 @@ var I = {
 	ERROR_DATASET_NOT_SET: "[MixItUp] To use the dataset API with pre-rendered targets, a starting dataset must be set using `load.dataset`",
 	ERROR_DATASET_PRERENDERED_MISMATCH: "[MixItUp] `load.dataset` does not match pre-rendered targets",
 	ERROR_DATASET_RENDERER_NOT_SET: "[MixItUp] To insert an element via the dataset API, a target renderer function must be provided to `render.target`",
+	ERROR_DATASET_INVALID_TARGET: "[MixItUp] `render.target` must return an element or HTML containing an element",
 	ERROR_SORT_NON_EXISTENT_ELEMENT: "[MixItUp] An element to be sorted does not already exist in the container",
 	WARNING_FACTORY_PREEXISTING_INSTANCE: "[MixItUp] WARNING: This element already has an active MixItUp instance. The provided configuration object will be ignored. If you wish to perform additional methods on this instance, please create a reference.",
 	WARNING_INSERT_NO_ELEMENTS: "[MixItUp] WARNING: No valid elements were passed to `.insert()`",
@@ -436,35 +437,38 @@ var I = {
 	WARNING_NO_PROMISE_IMPLEMENTATION: "[MixItUp] WARNING: No Promise implementations could be found. If you wish to use promises with MixItUp please install an ES6 Promise polyfill.",
 	WARNING_INCONSISTENT_SORTING_ATTRIBUTES: "[MixItUp] WARNING: The requested sorting data attribute \"${attribute}\" was not present on one or more target elements which may product unexpected sort output"
 };
-function ue() {
+function de() {
 	let e = {};
-	for (let t in I) {
-		let n = I[t], r = w(t);
-		e[r] = C(n);
+	for (let t in F) {
+		let n = F[t], r = C(t);
+		e[r] = S(n);
 	}
 	return e;
 }
-var L = ue(), R = class {
+var I = de();
+// src/target.ts
+function L(e, t, n) {
+	if (typeof e != "function") throw TypeError(I.errorDatasetRendererNotSet());
+	let r = e(n);
+	if (typeof r == "string") {
+		let e = t.createElement("div");
+		if (e.innerHTML = r, e.firstElementChild) return e.firstElementChild;
+	} else if (E(r, t)) return r;
+	throw TypeError(I.errorDatasetInvalidTarget());
+}
+var R = class {
 	constructor() {
 		this.id = "", this.sortString = "", this.mixer = null, this.callback = null, this.isShown = !1, this.isBound = !1, this.isInDom = !1, this.handler = null, this.operation = null, this.data = null, this.dom = { el: null };
 	}
 	init(e, t, n) {
 		if (this.mixer = t, e ||= this.render(n), this.cacheDom(e), this.bindEvents(), this.dom.el.style.display !== "none" && (this.isShown = !0), n && t.config.data.uidKey) {
 			let e = n[t.config.data.uidKey];
-			if (e == null || String(e).length < 1) throw TypeError(L.errorDatasetInvalidUidKey({ uidKey: t.config.data.uidKey }));
+			if (e == null || String(e).length < 1) throw TypeError(I.errorDatasetInvalidUidKey({ uidKey: t.config.data.uidKey }));
 			this.id = String(e), this.data = n, t.cache[this.id] = this;
 		}
 	}
 	render(e) {
-		let t = this.mixer.config.render.target;
-		if (typeof t != "function") throw TypeError(L.errorDatasetRendererNotSet());
-		let n = t(e);
-		if (n && typeof n == "object" && D(n, this.mixer.dom.document)) return n;
-		if (typeof n == "string") {
-			let e = this.mixer.dom.document.createElement("div");
-			return e.innerHTML = n, e.firstElementChild;
-		}
-		return n;
+		return L(this.mixer.config.render.target, this.mixer.dom.document, e);
 	}
 	cacheDom(e) {
 		this.dom.el = e;
@@ -485,7 +489,7 @@ var L = ue(), R = class {
 			y: n.y
 		};
 		t === 0 ? this.hide() : this.isShown || this.show();
-		for (let a of y.TWEENABLE) {
+		for (let a of v.TWEENABLE) {
 			let o = e.tweenData[a];
 			if (a === "x") {
 				if (!o) continue;
@@ -512,7 +516,7 @@ var L = ue(), R = class {
 	}
 	applyStylesOut(e, t) {
 		let n = [], r = [], i = this.mixer.config.animation.animateResizeTargets, a = this.mixer.effectsIn.opacity !== void 0, o = this.dom.el;
-		n.push(this.writeTransitionRule(y.transformRule, t)), e.statusChange !== "none" && n.push(this.writeTransitionRule("opacity", t, e.duration)), i && (n.push(this.writeTransitionRule("width", t, e.duration)), n.push(this.writeTransitionRule("height", t, e.duration)), n.push(this.writeTransitionRule("margin", t, e.duration))), this.operation = e.operation, this.callback = e.callback, this.mixer.targetsBound++, this.isBound = !0, this.applyTransition(n);
+		n.push(this.writeTransitionRule(v.transformRule, t)), e.statusChange !== "none" && n.push(this.writeTransitionRule("opacity", t, e.duration)), i && (n.push(this.writeTransitionRule("width", t, e.duration)), n.push(this.writeTransitionRule("height", t, e.duration)), n.push(this.writeTransitionRule("margin", t, e.duration))), this.operation = e.operation, this.callback = e.callback, this.mixer.targetsBound++, this.isBound = !0, this.applyTransition(n);
 		let s = e.posOut;
 		switch (i && s.width > 0 && s.height > 0 && (o.style.width = s.width + "px", o.style.height = s.height + "px", o.style.marginRight = s.marginRight + "px", o.style.marginBottom = s.marginBottom + "px"), !this.mixer.config.animation.nudge && e.statusChange === "hide" && r.push("translate(" + s.x + "px, " + s.y + "px)"), e.statusChange) {
 			case "hide":
@@ -637,7 +641,7 @@ function V(e, t, n, r) {
 	t.dispatchEvent(a);
 }
 // src/control.ts
-var H = [], de = class {
+var H = [], fe = class {
 	constructor() {
 		this.el = null, this.selector = "", this.bound = [], this.pending = -1, this.type = "", this.status = "inactive", this.filter = "", this.sort = "", this.canDisable = !1, this.handler = null, this.classNames = z();
 	}
@@ -695,7 +699,7 @@ var H = [], de = class {
 		let o = [];
 		for (let e = 0; e < this.bound.length; e++) {
 			let e = {};
-			S(e, i), o.push(e);
+			x(e, i), o.push(e);
 		}
 		this.pending = this.bound.length;
 		for (let i = 0; i < this.bound.length; i++) {
@@ -785,13 +789,13 @@ function U(e, t, n = !1, r = "") {
 		parent: r
 	});
 }
-var fe = [
+var pe = [
 	U("multimix", "[data-filter][data-sort]"),
 	U("filter", "[data-filter]"),
 	U("sort", "[data-sort]"),
 	U("toggle", "[data-toggle]")
 ], W = /* @__PURE__ */ new WeakMap(), G = /* @__PURE__ */ new WeakMap(), K = /* @__PURE__ */ new WeakMap();
-function pe(e, t) {
+function me(e, t) {
 	W.set(e, t);
 	let n = e.ownerDocument;
 	if (!t.controls.length || !n.defaultView) return;
@@ -821,7 +825,7 @@ function pe(e, t) {
 		count: 1
 	});
 }
-function me(e) {
+function he(e) {
 	W.delete(e);
 	let t = G.get(e);
 	if (!t) return;
@@ -830,7 +834,7 @@ function me(e) {
 	--n.count === 0 && (n.observer.disconnect(), K.delete(t));
 }
 // src/mixer.ts
-var he = [
+var ge = [
 	"scale",
 	"translateX",
 	"translateY",
@@ -838,7 +842,7 @@ var he = [
 	"rotateX",
 	"rotateY",
 	"rotateZ"
-], ge = [
+], _e = [
 	"%",
 	"px",
 	"em",
@@ -942,7 +946,7 @@ var Z = {
 	}
 }, Q = class {
 	constructor() {
-		this.config = f(), this.id = "", this.isBusy = !1, this.destroyed = !1, this.activeOperation = null, this.frame = null, this.timer = null, this.refreshPending = !1, this.incPadding = !0, this.controls = [], this.targets = [], this.origOrder = [], this.cache = Object.create(null), this.toggleArray = [], this.targetsBound = 0, this.targetsDone = 0, this.staggerDuration = 0, this.effectsIn = null, this.effectsOut = null, this.transformIn = [], this.transformOut = [], this.queue = [], this.state = null, this.lastOperation = null, this.userCallback = null, this.userDeferred = null, this.dom = {
+		this.config = d(), this.id = "", this.isBusy = !1, this.destroyed = !1, this.activeOperation = null, this.frame = null, this.timer = null, this.refreshPending = !1, this.incPadding = !0, this.controls = [], this.targets = [], this.origOrder = [], this.cache = Object.create(null), this.toggleArray = [], this.targetsBound = 0, this.targetsDone = 0, this.staggerDuration = 0, this.effectsIn = null, this.effectsOut = null, this.transformIn = [], this.transformOut = [], this.queue = [], this.state = null, this.lastOperation = null, this.userCallback = null, this.userDeferred = null, this.dom = {
 			document: null,
 			body: null,
 			container: null,
@@ -951,7 +955,7 @@ var Z = {
 		};
 	}
 	attach(e, t, n, r) {
-		this.id = n, r && S(this.config, r, !0, !0), this.sanitizeConfig(), this.cacheDom(e), this.config.layout.containerClassName && this.dom.container.classList.add(this.config.layout.containerClassName), this.config.data.uidKey && (this.config.controls.enable = !1), this.indexTargets(this.findTargets(), this.config.load.dataset), this.state = this.getInitialState();
+		this.id = n, r && x(this.config, r, !0, !0), this.sanitizeConfig(), this.cacheDom(e), this.config.layout.containerClassName && this.dom.container.classList.add(this.config.layout.containerClassName), this.config.data.uidKey && (this.config.controls.enable = !1), this.indexTargets(this.findTargets(), this.config.load.dataset), this.state = this.getInitialState();
 		for (let e of this.lastOperation.toHide) e.hide();
 		this.config.controls.enable && (this.initControls(t), this.buildToggleArray(null, this.state), this.updateControls({
 			filter: this.state.activeFilter,
@@ -962,9 +966,9 @@ var Z = {
 		this.config.controls.scope = this.config.controls.scope.toLowerCase().trim(), this.config.controls.toggleLogic = this.config.controls.toggleLogic.toLowerCase().trim(), this.config.controls.toggleDefault = this.config.controls.toggleDefault.toLowerCase().trim(), this.config.animation.effects = this.config.animation.effects.trim();
 	}
 	getInitialState() {
-		let e = this.createMutableState(), t = p();
+		let e = this.createMutableState(), t = f();
 		if (e.activeContainerClassName = this.config.layout.containerClassName, this.config.load.dataset) {
-			if (!this.config.data.uidKey || typeof this.config.data.uidKey != "string") throw TypeError(L.errorConfigDataUidKeyNotSet());
+			if (!this.config.data.uidKey || typeof this.config.data.uidKey != "string") throw TypeError(I.errorConfigDataUidKeyNotSet());
 			t.startDataset = t.newDataset = e.activeDataset = this.config.load.dataset.slice(), t.startContainerClassName = t.newContainerClassName = e.activeContainerClassName, t.show = this.targets.slice();
 		} else e.activeFilter = this.parseFilterArgs([this.config.load.filter]).command, e.activeSort = this.parseSortArgs([this.config.load.sort]).command, e.totalTargets = this.targets.length, e.activeSort.collection || e.activeSort.attribute || e.activeSort.order === "random" || e.activeSort.order === "desc" ? (t.newSort = e.activeSort, this.sortOperation(t), this.printSort(!1, t), this.targets = t.newOrder) : t.startOrder = t.newOrder = this.targets, t.startFilter = t.newFilter = e.activeFilter, t.startSort = t.newSort = e.activeSort, t.startContainerClassName = t.newContainerClassName = e.activeContainerClassName, t.newFilter.selector === "all" ? t.newFilter.selector = this.config.selectors.target : t.newFilter.selector === "none" && (t.newFilter.selector = "");
 		return this.lastOperation = t, t.newFilter && this.filterOperation(t), e = this.buildState(t), e;
@@ -973,10 +977,10 @@ var Z = {
 		this.dom.document = e.ownerDocument, this.dom.body = this.dom.document.querySelector("body"), this.dom.container = e, this.dom.parent = e;
 	}
 	findTargets() {
-		return this.config.layout.allowNestedTargets ? Array.from(this.dom.container.querySelectorAll(this.config.selectors.target)) : ce(this.dom.container, this.config.selectors.target);
+		return this.config.layout.allowNestedTargets ? Array.from(this.dom.container.querySelectorAll(this.config.selectors.target)) : le(this.dom.container, this.config.selectors.target);
 	}
 	indexTargets(e, t) {
-		if (t && t.length !== e.length) throw Error(L.errorDatasetPrerenderedMismatch());
+		if (t && t.length !== e.length) throw Error(I.errorDatasetPrerenderedMismatch());
 		for (let e of this.targets) e.unbindEvents(), e.isInDom = !1;
 		if (this.dom.targets = e, this.dom.parent = this.dom.container, this.targets = [], this.dom.targets.length) {
 			for (let e = 0; e < this.dom.targets.length; e++) {
@@ -996,9 +1000,9 @@ var Z = {
 			case "global":
 				t = e;
 				break;
-			default: throw Error(L.errorConfigInvalidControlsScope());
+			default: throw Error(I.errorConfigInvalidControlsScope());
 		}
-		for (let e of fe) if (this.config.controls.live || e.live) {
+		for (let e of pe) if (this.config.controls.live || e.live) {
 			let n;
 			if (e.parent) {
 				let t = this.dom[e.parent];
@@ -1022,11 +1026,11 @@ var Z = {
 			for (let r of H) if (r.el === e && r.isBound(this)) return null;
 			else if (r.el === e && r.type === t && r.selector === n) return r.addBinding(this), r;
 		}
-		let r = new de();
-		return r.init(e, t, n), r.classNames.base = F(this.config.classNames, t), r.classNames.active = F(this.config.classNames, t, this.config.classNames.modifierActive), r.classNames.disabled = F(this.config.classNames, t, this.config.classNames.modifierDisabled), r.addBinding(this), r;
+		let r = new fe();
+		return r.init(e, t, n), r.classNames.base = P(this.config.classNames, t), r.classNames.active = P(this.config.classNames, t, this.config.classNames.modifierActive), r.classNames.disabled = P(this.config.classNames, t, this.config.classNames.modifierDisabled), r.addBinding(this), r;
 	}
 	getToggleSelector() {
-		this.toggleArray = j(this.toggleArray);
+		this.toggleArray = A(this.toggleArray);
 		let e = this.config.controls.toggleLogic === "or" ? ", " : "", t = this.toggleArray.join(e);
 		return t === "" && (t = this.config.controls.toggleDefault), t;
 	}
@@ -1035,7 +1039,7 @@ var Z = {
 		if (e && e.filter) n = e.filter.selector.replace(/\s/g, "");
 		else if (t) n = t.activeFilter.selector.replace(/\s/g, "");
 		else return;
-		(n === this.config.selectors.target || n === "all") && (n = ""), this.toggleArray = this.config.controls.toggleLogic === "or" ? n.split(",") : this.splitCompoundSelector(n), this.toggleArray = j(this.toggleArray);
+		(n === this.config.selectors.target || n === "all") && (n = ""), this.toggleArray = this.config.controls.toggleLogic === "or" ? n.split(",") : this.splitCompoundSelector(n), this.toggleArray = A(this.toggleArray);
 	}
 	splitCompoundSelector(e) {
 		let t = e.split(/([\.\[])/g), n = [], r = "";
@@ -1055,12 +1059,12 @@ var Z = {
 	insertTargets(e) {
 		e.index === void 0 && (e.index = 0);
 		let t = this.getNextSibling(e.index, e.sibling, e.position), n = this.dom.document.createDocumentFragment(), r;
-		if (r = t ? ae(t, this.config.selectors.target) : this.targets.length, e.collection) {
+		if (r = t ? oe(t, this.config.selectors.target) : this.targets.length, e.collection) {
 			let i = new Set(this.dom.targets);
-			for (let t of e.collection) if (i.has(t)) throw Error(L.errorInsertPreexistingElement());
+			for (let t of e.collection) if (i.has(t)) throw Error(I.errorInsertPreexistingElement());
 			let a = e.sibling ? this.origOrder.findIndex((t) => t.dom.el === e.sibling) : -1, o = a < 0 ? r : a + +(e.position === "after");
 			for (let t of e.collection) {
-				if (t.style.display = "none", n.appendChild(t), n.appendChild(this.dom.document.createTextNode(" ")), !D(t, this.dom.document) || !t.matches(this.config.selectors.target)) continue;
+				if (t.style.display = "none", n.appendChild(t), n.appendChild(this.dom.document.createTextNode(" ")), !E(t, this.dom.document) || !t.matches(this.config.selectors.target)) continue;
 				let e = new R();
 				e.init(t, this), e.isInDom = !0, this.targets.splice(r, 0, e), this.origOrder.splice(o, 0, e), r++, o++;
 			}
@@ -1091,12 +1095,12 @@ var Z = {
 			let t = [], n = new Set(this.dom.targets), r = /* @__PURE__ */ new Map();
 			for (let e of this.targets) r.set(e.dom.el, e);
 			for (let i of e.newSort.collection) {
-				if (!n.has(i)) throw Error(L.errorSortNonExistentElement());
+				if (!n.has(i)) throw Error(I.errorSortNonExistentElement());
 				let e = r.get(i);
 				e || (e = new R(), e.init(i, this), e.isInDom = !0), t.push(e);
 			}
 			e.newOrder = t;
-		} else if (e.newSort.order === "random") e.newOrder = se(e.startOrder);
+		} else if (e.newSort.order === "random") e.newOrder = ce(e.startOrder);
 		else if (e.newSort.attribute === "") e.newOrder = this.origOrder.slice(), e.newSort.order === "desc" && e.newOrder.reverse();
 		else {
 			let t = e.startOrder, n = /* @__PURE__ */ new Map();
@@ -1107,7 +1111,7 @@ var Z = {
 			}
 			e.newOrder = t.slice(), e.newOrder.sort((t, r) => this.compare(n.get(t), n.get(r), e.newSort));
 		}
-		k(e.newOrder, e.startOrder) && (e.willSort = !1);
+		O(e.newOrder, e.startOrder) && (e.willSort = !1);
 	}
 	compare(e, t, n, r = 0) {
 		let i = n.order, a = e[r], o = t[r], s = a.isNumeric && o.isNumeric, c = s ? a.number : a.string, l = s ? o.number : o.string;
@@ -1115,7 +1119,7 @@ var Z = {
 	}
 	getSortKey(e, t) {
 		let n = e.dom.el.getAttribute("data-" + t);
-		n === null && this.config.debug.showWarnings && console.warn(L.warningInconsistentSortingAttributes({ attribute: "data-" + t }));
+		n === null && this.config.debug.showWarnings && console.warn(I.warningInconsistentSortingAttributes({ attribute: "data-" + t }));
 		let r = n || "0", i = Number(r);
 		return {
 			isNumeric: !isNaN(i),
@@ -1127,10 +1131,10 @@ var Z = {
 		let n = e ? t.newOrder : t.startOrder, r = e ? t.startOrder : t.newOrder, i = n.length ? n[n.length - 1].dom.el.nextElementSibling : null, a = this.dom.document, o = a.createDocumentFragment(), s;
 		for (let e of n) {
 			let t = e.dom.el;
-			t.parentElement ? t.style.position !== "absolute" && (O(t.previousSibling), t.parentElement.removeChild(t)) : (s ??= /* @__PURE__ */ new Set()).add(e);
+			t.parentElement ? t.style.position !== "absolute" && (D(t.previousSibling), t.parentElement.removeChild(t)) : (s ??= /* @__PURE__ */ new Set()).add(e);
 		}
 		let c = i ? i.previousSibling : this.dom.parent.lastChild;
-		c && c.nodeName === "#text" && O(c);
+		c && c.nodeName === "#text" && D(c);
 		for (let e of r) {
 			if (s?.has(e)) continue;
 			let t = e.dom.el;
@@ -1142,14 +1146,14 @@ var Z = {
 		let n = e.split(" "), r = t;
 		for (let e = 0; e < n.length; e++) {
 			let t = n[e].split(":");
-			switch (r.sortString = n[e], r.attribute = E(t[0]), r.order = t[1] || "asc", r.attribute) {
+			switch (r.sortString = n[e], r.attribute = T(t[0]), r.order = t[1] || "asc", r.attribute) {
 				case "default":
 					r.attribute = "";
 					break;
 				case "random": r.attribute = "", r.order = "random";
 			}
 			if (!r.attribute || r.order === "random") break;
-			e < n.length - 1 && (r.next = g(), Object.freeze(r), r = r.next);
+			e < n.length - 1 && (r.next = h(), Object.freeze(r), r = r.next);
 		}
 		return t;
 	}
@@ -1161,7 +1165,7 @@ var Z = {
 	}
 	parseEffect(e, t, n, r, i = !1) {
 		let a = /\(([^)]+)\)/;
-		if (typeof t != "string") throw TypeError(L.errorConfigInvalidAnimationEffects());
+		if (typeof t != "string") throw TypeError(I.errorConfigInvalidAnimationEffects());
 		if (t.indexOf(e) < 0) {
 			e === "stagger" && (this.staggerDuration = 0);
 			return;
@@ -1181,7 +1185,7 @@ var Z = {
 			default: {
 				let t = n[e], a = Z[e];
 				if (t.value = i && this.config.animation.reverseOut && e !== "scale" ? (s ? parseFloat(s) : a.value) * -1 : s ? parseFloat(s) : a.value, s) {
-					for (let e of ge) if (s.indexOf(e) > -1) {
+					for (let e of _e) if (s.indexOf(e) > -1) {
 						t.unit = e;
 						break;
 					}
@@ -1237,7 +1241,7 @@ var Z = {
 	}
 	goMix(e, t) {
 		let n = this.dom.document.defaultView;
-		e && this.config.animation.enable && t.docState && n && this.config.animation.duration && this.config.animation.effects && P(this.dom.container) || (e = !1), t.toShow.length || t.toHide.length || t.willSort || t.willChangeLayout || (e = !1), !t.startState?.show?.length && !t.show.length && (e = !1);
+		e && this.config.animation.enable && t.docState && n && this.config.animation.duration && this.config.animation.effects && N(this.dom.container) || (e = !1), t.toShow.length || t.toHide.length || t.willSort || t.willChangeLayout || (e = !1), !t.startState?.show?.length && !t.show.length && (e = !1);
 		let r = this.userDeferred ??= this.createDeferred();
 		this.isBusy = !0, this.activeOperation = t;
 		try {
@@ -1249,7 +1253,7 @@ var Z = {
 		} catch (e) {
 			return r.reject(e), this.cleanUp(t, !1), r.promise;
 		}
-		return this.destroyed ? r.promise : (this.dom.container.classList.remove(F(this.config.classNames, "container", this.config.classNames.modifierFailed)), !e || !y.hasTransitions ? (this.config.debug.fauxAsync ? this.scheduleCompletion(t, this.config.animation.duration) : this.cleanUp(t), r.promise) : ((n.pageYOffset !== t.docState.scrollTop || n.pageXOffset !== t.docState.scrollLeft) && n.scrollTo(t.docState.scrollLeft, t.docState.scrollTop), this.config.animation.applyPerspective && (this.dom.parent.style.perspective = this.config.animation.perspectiveDistance, this.dom.parent.style.perspectiveOrigin = this.config.animation.perspectiveOrigin), this.config.animation.animateResizeContainer && t.startHeight !== t.newHeight && t.viewportDeltaY !== t.startHeight - t.newHeight && (this.dom.parent.style.height = t.startHeight + "px"), this.config.animation.animateResizeContainer && t.startWidth !== t.newWidth && t.viewportDeltaX !== t.startWidth - t.newWidth && (this.dom.parent.style.width = t.startWidth + "px"), t.startHeight === t.newHeight && (this.dom.parent.style.height = t.startHeight + "px"), t.startWidth === t.newWidth && (this.dom.parent.style.width = t.startWidth + "px"), t.startHeight === t.newHeight && t.startWidth === t.newWidth && (this.dom.parent.style.overflow = "hidden"), this.scheduleCompletion(t, this.config.animation.duration + J), this.frame = n.requestAnimationFrame(() => {
+		return this.destroyed ? r.promise : (this.dom.container.classList.remove(P(this.config.classNames, "container", this.config.classNames.modifierFailed)), !e || !v.hasTransitions ? (this.config.debug.fauxAsync ? this.scheduleCompletion(t, this.config.animation.duration) : this.cleanUp(t), r.promise) : ((n.pageYOffset !== t.docState.scrollTop || n.pageXOffset !== t.docState.scrollLeft) && n.scrollTo(t.docState.scrollLeft, t.docState.scrollTop), this.config.animation.applyPerspective && (this.dom.parent.style.perspective = this.config.animation.perspectiveDistance, this.dom.parent.style.perspectiveOrigin = this.config.animation.perspectiveOrigin), this.config.animation.animateResizeContainer && t.startHeight !== t.newHeight && t.viewportDeltaY !== t.startHeight - t.newHeight && (this.dom.parent.style.height = t.startHeight + "px"), this.config.animation.animateResizeContainer && t.startWidth !== t.newWidth && t.viewportDeltaX !== t.startWidth - t.newWidth && (this.dom.parent.style.width = t.startWidth + "px"), t.startHeight === t.newHeight && (this.dom.parent.style.height = t.startHeight + "px"), t.startWidth === t.newWidth && (this.dom.parent.style.width = t.startWidth + "px"), t.startHeight === t.newHeight && t.startWidth === t.newWidth && (this.dom.parent.style.overflow = "hidden"), this.scheduleCompletion(t, this.config.animation.duration + J), this.frame = n.requestAnimationFrame(() => {
 			this.activeOperation === t && (this.frame = null, this.moveTargets(t));
 		}), r.promise));
 	}
@@ -1354,7 +1358,7 @@ var Z = {
 		}
 	}
 	moveTargets(e) {
-		let t = this.checkProgress.bind(this), n = P(this.dom.container), r = [], i = -1;
+		let t = this.checkProgress.bind(this), n = N(this.dom.container), r = [], i = -1;
 		for (let a = 0; a < e.show.length; a++) {
 			let o = e.show[a], s = e.showPosData[a], c = X(), l = o.isShown ? "none" : "show", u = n && this.willTransition(l, e.hasEffect, s.posIn, s.posOut);
 			u && i++, o.show(), c.posIn = s.posIn, c.posOut = s.posOut, c.statusChange = l, c.staggerIndex = i, c.operation = e, c.callback = u ? t : null, o.applyStylesIn(c), r.push([o, c]);
@@ -1384,7 +1388,7 @@ var Z = {
 	}
 	hasEffect() {
 		if (this.effectsIn.opacity !== 1) return !0;
-		for (let e of he) {
+		for (let e of ge) {
 			let t = this.effectsIn[e];
 			if ((typeof t == "object" && t && t.value !== void 0 ? t.value : t) !== 0) return !0;
 		}
@@ -1405,7 +1409,7 @@ var Z = {
 			q(this.targets, (e) => {
 				if (!t.has(e)) return !1;
 				let n = e.dom.el.previousSibling, r = e.dom.el.nextSibling;
-				return n && n.nodeName === "#text" && r && r.nodeName === "#text" && O(n), e.dom.el.remove(), e.unbindEvents(), e.isInDom = !1, !0;
+				return n && n.nodeName === "#text" && r && r.nodeName === "#text" && D(n), e.dom.el.remove(), e.unbindEvents(), e.isInDom = !1, !0;
 			}), e.newDataset ? this.origOrder = this.targets.slice() : q(this.origOrder, (e) => t.has(e));
 		}
 		e.willSort && (this.targets = e.newOrder), this.state = e.newState, this.lastOperation = e, this.dom.targets = this.state.targets;
@@ -1420,7 +1424,7 @@ var Z = {
 			t && !this.destroyed && (V("mixEnd", this.dom.container, {
 				state: r,
 				instance: this
-			}, this.dom.document), this.destroyed || this.config.callbacks.onMixEnd?.call(this.dom.container, r, this), r.hasFailed && !this.destroyed && (this.dom.container.classList.add(F(this.config.classNames, "container", this.config.classNames.modifierFailed)), V("mixFail", this.dom.container, {
+			}, this.dom.document), this.destroyed || this.config.callbacks.onMixEnd?.call(this.dom.container, r, this), r.hasFailed && !this.destroyed && (this.dom.container.classList.add(P(this.config.classNames, "container", this.config.classNames.modifierFailed)), V("mixFail", this.dom.container, {
 				state: r,
 				instance: this
 			}, this.dom.document), this.destroyed || this.config.callbacks.onMixFail?.call(this.dom.container, r, this)), this.destroyed || this.userCallback?.call(this.dom.container, r, this)), n.resolve(r);
@@ -1442,23 +1446,23 @@ var Z = {
 		}
 	}
 	parseMultimixArgs(e) {
-		let t = h();
-		t.animate = this.config.animation.enable, t.command = v();
-		for (let n of e) n !== null && (typeof n == "object" ? S(t.command, n) : typeof n == "boolean" ? t.animate = n : typeof n == "function" && (t.callback = n));
+		let t = m();
+		t.animate = this.config.animation.enable, t.command = _();
+		for (let n of e) n !== null && (typeof n == "object" ? x(t.command, n) : typeof n == "boolean" ? t.animate = n : typeof n == "function" && (t.callback = n));
 		let n = t.command;
-		return n.insert && typeof n.insert == "object" && !n.insert.collection && (n.insert = this.parseInsertArgs([n.insert]).command), n.remove && typeof n.remove == "object" && !n.remove.targets && (n.remove = this.parseRemoveArgs([n.remove]).command), n.filter != null && (typeof n.filter == "string" || D(n.filter, this.dom.document) || typeof n.filter.length == "number") && (n.filter = this.parseFilterArgs([n.filter]).command), n.sort != null && (typeof n.sort == "string" || typeof n.sort.length == "number") && (n.sort = this.parseSortArgs([n.sort]).command), n.changeLayout && typeof n.changeLayout != "object" && (n.changeLayout = this.parseChangeLayoutArgs([n.changeLayout]).command), Object.freeze(t), t;
+		return n.insert && typeof n.insert == "object" && !n.insert.collection && (n.insert = this.parseInsertArgs([n.insert]).command), n.remove && typeof n.remove == "object" && !n.remove.targets && (n.remove = this.parseRemoveArgs([n.remove]).command), n.filter != null && (typeof n.filter == "string" || E(n.filter, this.dom.document) || typeof n.filter.length == "number") && (n.filter = this.parseFilterArgs([n.filter]).command), n.sort != null && (typeof n.sort == "string" || typeof n.sort.length == "number") && (n.sort = this.parseSortArgs([n.sort]).command), n.changeLayout && typeof n.changeLayout != "object" && (n.changeLayout = this.parseChangeLayoutArgs([n.changeLayout]).command), Object.freeze(t), t;
 	}
 	parseFilterArgs(e) {
-		let t = h();
-		t.animate = this.config.animation.enable, t.command = ee();
+		let t = m();
+		t.animate = this.config.animation.enable, t.command = te();
 		let n = t.command;
-		for (let r of e) typeof r == "string" ? n.selector = r : r === null ? n.collection = [] : typeof r == "object" && D(r, this.dom.document) ? n.collection = [r] : typeof r == "object" && r.length !== void 0 ? n.collection = Array.from(r) : typeof r == "object" ? S(n, r) : typeof r == "boolean" ? t.animate = r : typeof r == "function" && (t.callback = r);
-		if (n.selector && n.collection) throw Error(L.errorFilterInvalidArguments());
+		for (let r of e) typeof r == "string" ? n.selector = r : r === null ? n.collection = [] : typeof r == "object" && E(r, this.dom.document) ? n.collection = [r] : typeof r == "object" && r.length !== void 0 ? n.collection = Array.from(r) : typeof r == "object" ? x(n, r) : typeof r == "boolean" ? t.animate = r : typeof r == "function" && (t.callback = r);
+		if (n.selector && n.collection) throw Error(I.errorFilterInvalidArguments());
 		return Object.freeze(t), t;
 	}
 	parseSortArgs(e) {
-		let t = h();
-		t.animate = this.config.animation.enable, t.command = g();
+		let t = m();
+		t.animate = this.config.animation.enable, t.command = h();
 		let n = "";
 		for (let r of e) if (r !== null) switch (typeof r) {
 			case "string":
@@ -1475,16 +1479,16 @@ var Z = {
 		return n && (t.command = this.parseSortString(n, t.command)), Object.freeze(t), t;
 	}
 	parseInsertArgs(e) {
-		let t = h();
-		t.animate = this.config.animation.enable, t.command = te();
+		let t = m();
+		t.animate = this.config.animation.enable, t.command = ne();
 		let n = t.command;
-		for (let r of e) r !== null && (typeof r == "number" ? n.index = r : typeof r == "string" && ["before", "after"].indexOf(r) > -1 ? n.position = r : typeof r == "string" ? n.collection = Array.from(oe(r, this.dom.document).childNodes) : typeof r == "object" && D(r, this.dom.document) ? n.collection.length ? n.sibling = r : n.collection = [r] : typeof r == "object" && r.length ? n.collection.length ? n.sibling = r[0] : n.collection = Array.from(r) : typeof r == "object" && r.childNodes && r.childNodes.length ? n.collection.length ? n.sibling = r.childNodes[0] : n.collection = Array.from(r.childNodes) : typeof r == "object" ? S(n, r) : typeof r == "boolean" ? t.animate = r : typeof r == "function" && (t.callback = r));
-		if (n.index && n.sibling) throw Error(L.errorInsertInvalidArguments());
-		return !n.collection.length && this.config.debug.showWarnings && console.warn(L.warningInsertNoElements()), Object.freeze(t), t;
+		for (let r of e) r !== null && (typeof r == "number" ? n.index = r : typeof r == "string" && ["before", "after"].indexOf(r) > -1 ? n.position = r : typeof r == "string" ? n.collection = Array.from(se(r, this.dom.document).childNodes) : typeof r == "object" && E(r, this.dom.document) ? n.collection.length ? n.sibling = r : n.collection = [r] : typeof r == "object" && r.length ? n.collection.length ? n.sibling = r[0] : n.collection = Array.from(r) : typeof r == "object" && r.childNodes && r.childNodes.length ? n.collection.length ? n.sibling = r.childNodes[0] : n.collection = Array.from(r.childNodes) : typeof r == "object" ? x(n, r) : typeof r == "boolean" ? t.animate = r : typeof r == "function" && (t.callback = r));
+		if (n.index && n.sibling) throw Error(I.errorInsertInvalidArguments());
+		return !n.collection.length && this.config.debug.showWarnings && console.warn(I.warningInsertNoElements()), Object.freeze(t), t;
 	}
 	parseRemoveArgs(e) {
-		let t = h();
-		t.animate = this.config.animation.enable, t.command = ne();
+		let t = m();
+		t.animate = this.config.animation.enable, t.command = re();
 		let n = t.command;
 		for (let r of e) if (r !== null) switch (typeof r) {
 			case "number":
@@ -1494,7 +1498,7 @@ var Z = {
 				n.collection = Array.from(this.dom.parent.querySelectorAll(r));
 				break;
 			case "object":
-				r && r.length ? n.collection = Array.from(r) : D(r, this.dom.document) ? n.collection = [r] : S(n, r);
+				r && r.length ? n.collection = Array.from(r) : E(r, this.dom.document) ? n.collection = [r] : x(n, r);
 				break;
 			case "boolean":
 				t.animate = r;
@@ -1505,14 +1509,14 @@ var Z = {
 			let e = new Set(n.collection);
 			for (let t of this.targets) e.has(t.dom.el) && n.targets.push(t);
 		}
-		return !n.targets.length && this.config.debug.showWarnings && console.warn(L.warningRemoveNoElements()), Object.freeze(t), t;
+		return !n.targets.length && this.config.debug.showWarnings && console.warn(I.warningRemoveNoElements()), Object.freeze(t), t;
 	}
 	parseDatasetArgs(e) {
-		let t = h();
-		t.animate = this.config.animation.enable, t.command = re();
+		let t = m();
+		t.animate = this.config.animation.enable, t.command = ie();
 		for (let n of e) if (n !== null) switch (typeof n) {
 			case "object":
-				Array.isArray(n) || typeof n.length == "number" ? t.command.dataset = n : S(t.command, n);
+				Array.isArray(n) || typeof n.length == "number" ? t.command.dataset = n : x(t.command, n);
 				break;
 			case "boolean":
 				t.animate = n;
@@ -1522,14 +1526,14 @@ var Z = {
 		return Object.freeze(t), t;
 	}
 	parseChangeLayoutArgs(e) {
-		let t = h();
-		t.animate = this.config.animation.enable, t.command = _();
+		let t = m();
+		t.animate = this.config.animation.enable, t.command = g();
 		for (let n of e) if (n !== null) switch (typeof n) {
 			case "string":
 				t.command.containerClassName = n;
 				break;
 			case "object":
-				S(t.command, n);
+				x(t.command, n);
 				break;
 			case "boolean":
 				t.animate = n;
@@ -1548,41 +1552,41 @@ var Z = {
 					this.updateControls({ filter: { selector: t } });
 				} else this.updateControls(e.instruction.command);
 			}
-		} else this.config.debug.showWarnings && console.warn(L.warningMultimixInstanceQueueFull()), t.resolve(this.state), V("mixBusy", this.dom.container, {
+		} else this.config.debug.showWarnings && console.warn(I.warningMultimixInstanceQueueFull()), t.resolve(this.state), V("mixBusy", this.dom.container, {
 			state: this.state,
 			instance: this
 		}, this.dom.document), typeof this.config.callbacks.onMixBusy == "function" && this.config.callbacks.onMixBusy.call(this.dom.container, this.state, this);
 		return t.promise;
 	}
 	getDataOperation(e) {
-		let t = p(), n = [];
-		if (this.dom.targets.length && !(n = this.state.activeDataset || []).length) throw Error(L.errorDatasetNotSet());
-		return t.id = M(), t.startState = this.state, t.startDataset = n, t.newDataset = e.slice(), this.diffDatasets(t), t.startOrder = this.targets, t.newOrder = t.show, this.config.animation.enable && this.dom.document.defaultView && (this.getStartMixData(t), this.setInter(t), t.docState = N(this.dom.document), this.getInterMixData(t), this.setFinal(t), this.getFinalMixData(t), this.parseEffects(), t.hasEffect = this.hasEffect(), this.getTweenData(t)), this.targets = t.show.slice(), t.newState = this.buildState(t), Array.prototype.push.apply(this.targets, t.toRemove), t;
+		let t = f(), n = [];
+		if (this.dom.targets.length && !(n = this.state.activeDataset || []).length) throw Error(I.errorDatasetNotSet());
+		return t.id = j(), t.startState = this.state, t.startDataset = n, t.newDataset = e.slice(), this.diffDatasets(t), t.startOrder = this.targets, t.newOrder = t.show, this.config.animation.enable && this.dom.document.defaultView && (this.getStartMixData(t), this.setInter(t), t.docState = M(this.dom.document), this.getInterMixData(t), this.setFinal(t), this.getFinalMixData(t), this.parseEffects(), t.hasEffect = this.hasEffect(), this.getTweenData(t)), this.targets = t.show.slice(), t.newState = this.buildState(t), Array.prototype.push.apply(this.targets, t.toRemove), t;
 	}
 	diffDatasets(e) {
-		let t = [], n = [], r = [], i = /* @__PURE__ */ new Set(), a = null, o = null;
+		let t = [], n = [], r = [], i = /* @__PURE__ */ new Map(), a = /* @__PURE__ */ new Map(), o = null, s = null;
 		for (let t of e.newDataset) {
-			let s = t[this.config.data.uidKey];
-			if (s == null || String(s).length < 1) throw TypeError(L.errorDatasetInvalidUidKey({ uidKey: this.config.data.uidKey }));
-			let c = String(s);
-			if (i.has(c)) throw Error(L.errorDatasetDuplicateUid({ uid: c }));
-			i.add(c);
-			let l = this.cache[c];
-			if (l instanceof R) {
-				if (this.config.data.dirtyCheck && !A(t, l.data)) {
-					let e = l.render(t);
-					l.data = t, e !== l.dom.el && (l.isInDom && (l.unbindEvents(), this.dom.parent.replaceChild(e, l.dom.el)), l.isShown || (e.style.display = "none"), l.dom.el = e, l.isInDom && l.bindEvents());
-				}
-			} else l = new R(), l.init(null, this, t), l.hide();
-			l.isInDom ? (o = l.dom.el.nextElementSibling, n.push(c), a &&= (a.lastElementChild && a.appendChild(this.dom.document.createTextNode(" ")), this.insertDatasetFrag(a, l.dom.el, r), null)) : (a ||= this.dom.document.createDocumentFragment(), a.lastElementChild && a.appendChild(this.dom.document.createTextNode(" ")), a.appendChild(l.dom.el), l.isInDom = !0, l.unbindEvents(), l.bindEvents(), l.hide(), e.toShow.push(l), r.push(l)), e.show.push(l);
+			let e = t[this.config.data.uidKey];
+			if (e == null || String(e).length < 1) throw TypeError(I.errorDatasetInvalidUidKey({ uidKey: this.config.data.uidKey }));
+			let n = String(e);
+			if (i.has(n)) throw Error(I.errorDatasetDuplicateUid({ uid: n }));
+			i.set(n, t);
 		}
-		a && (o ||= this.config.layout.siblingAfter, o && a.appendChild(this.dom.document.createTextNode(" ")), this.insertDatasetFrag(a, o, r));
-		let s = new Set(e.show);
+		for (let [e, t] of i) {
+			let n = this.cache[e];
+			(!n || this.config.data.dirtyCheck && !k(t, n.data)) && a.set(e, L(this.config.render.target, this.dom.document, t));
+		}
+		for (let [t, c] of i) {
+			let i = this.cache[t], l = a.get(t);
+			i ? l && (i.data = c, l !== i.dom.el && (i.isInDom && (i.unbindEvents(), this.dom.parent.replaceChild(l, i.dom.el)), i.isShown || (l.style.display = "none"), i.dom.el = l, i.isInDom && i.bindEvents())) : (i = new R(), i.init(l, this, c), i.hide()), i.isInDom ? (s = i.dom.el.nextElementSibling, n.push(t), o &&= (o.lastElementChild && o.appendChild(this.dom.document.createTextNode(" ")), this.insertDatasetFrag(o, i.dom.el, r), null)) : (o ||= this.dom.document.createDocumentFragment(), o.lastElementChild && o.appendChild(this.dom.document.createTextNode(" ")), o.appendChild(i.dom.el), i.isInDom = !0, i.unbindEvents(), i.bindEvents(), i.hide(), e.toShow.push(i), r.push(i)), e.show.push(i);
+		}
+		o && (s ||= this.config.layout.siblingAfter, s && o.appendChild(this.dom.document.createTextNode(" ")), this.insertDatasetFrag(o, s, r));
+		let c = new Set(e.show);
 		for (let n of e.startDataset) {
 			let r = String(n[this.config.data.uidKey]), i = this.cache[r];
-			s.has(i) ? t.push(r) : (e.hide.push(i), e.toHide.push(i), e.toRemove.push(i));
+			c.has(i) ? t.push(r) : (e.hide.push(i), e.toHide.push(i), e.toRemove.push(i));
 		}
-		k(t, n) || (e.willSort = !0);
+		O(t, n) || (e.willSort = !0);
 	}
 	insertDatasetFrag(e, t, n) {
 		let r = t ? Array.from(this.dom.parent.children).indexOf(t) : this.targets.length;
@@ -1640,7 +1644,7 @@ var Z = {
 		if (this.destroyed) return Promise.resolve(this.state);
 		let r = this.parseMultimixArgs(e);
 		if (this.isBusy) {
-			let i = m();
+			let i = p();
 			return i.args = e, i.instruction = r, i.triggerElement = t, i.isToggling = n, this.queueMix(i);
 		}
 		{
@@ -1652,7 +1656,7 @@ var Z = {
 		if (this.destroyed) return Promise.resolve(this.state);
 		let t = this.parseDatasetArgs(e);
 		if (this.isBusy) {
-			let n = m();
+			let n = p();
 			return n.args = e, n.instruction = t, this.queueMix(n);
 		}
 		{
@@ -1661,8 +1665,8 @@ var Z = {
 		}
 	}
 	getOperation(e, t = null) {
-		let n = e.sort, r = e.filter, i = e.changeLayout, a = e.remove, o = e.insert, s = p();
-		return s.id = M(), s.command = e, s.startState = this.state, s.triggerElement = t, this.isBusy ? (this.config.debug.showWarnings && console.warn(L.warningGetOperationInstanceBusy()), null) : (o && this.insertTargets(o), a && (s.toRemove = a.targets), s.startSort = s.newSort = this.state.activeSort, s.startOrder = s.newOrder = this.targets, n && (s.startSort = this.state.activeSort, s.newSort = n, s.willSort = this.willSortCheck(n, this.state.activeSort), s.willSort && this.sortOperation(s)), s.startFilter = this.state.activeFilter, s.newFilter = r || { ...s.startFilter }, s.newFilter.selector === "all" ? s.newFilter.selector = this.config.selectors.target : s.newFilter.selector === "none" && (s.newFilter.selector = ""), this.filterOperation(s), s.startContainerClassName = this.state.activeContainerClassName, i ? (s.newContainerClassName = i.containerClassName, s.newContainerClassName !== s.startContainerClassName && (s.willChangeLayout = !0)) : s.newContainerClassName = s.startContainerClassName, this.config.animation.enable && this.dom.document.defaultView && (this.getStartMixData(s), this.setInter(s), s.docState = N(this.dom.document), this.getInterMixData(s), this.setFinal(s), this.getFinalMixData(s), this.parseEffects(), s.hasEffect = this.hasEffect(), this.getTweenData(s)), s.willSort && (this.targets = s.newOrder), s.newState = this.buildState(s), s);
+		let n = e.sort, r = e.filter, i = e.changeLayout, a = e.remove, o = e.insert, s = f();
+		return s.id = j(), s.command = e, s.startState = this.state, s.triggerElement = t, this.isBusy ? (this.config.debug.showWarnings && console.warn(I.warningGetOperationInstanceBusy()), null) : (o && this.insertTargets(o), a && (s.toRemove = a.targets), s.startSort = s.newSort = this.state.activeSort, s.startOrder = s.newOrder = this.targets, n && (s.startSort = this.state.activeSort, s.newSort = n, s.willSort = this.willSortCheck(n, this.state.activeSort), s.willSort && this.sortOperation(s)), s.startFilter = this.state.activeFilter, s.newFilter = r || { ...s.startFilter }, s.newFilter.selector === "all" ? s.newFilter.selector = this.config.selectors.target : s.newFilter.selector === "none" && (s.newFilter.selector = ""), this.filterOperation(s), s.startContainerClassName = this.state.activeContainerClassName, i ? (s.newContainerClassName = i.containerClassName, s.newContainerClassName !== s.startContainerClassName && (s.willChangeLayout = !0)) : s.newContainerClassName = s.startContainerClassName, this.config.animation.enable && this.dom.document.defaultView && (this.getStartMixData(s), this.setInter(s), s.docState = M(this.dom.document), this.getInterMixData(s), this.setFinal(s), this.getFinalMixData(s), this.parseEffects(), s.hasEffect = this.hasEffect(), this.getTweenData(s)), s.willSort && (this.targets = s.newOrder), s.newState = this.buildState(s), s);
 	}
 	tween(e, t) {
 		t = Math.min(t, 1), t = Math.max(t, 0);
@@ -1707,10 +1711,10 @@ var Z = {
 		return this.multimix({ remove: t.command }, t.animate, t.callback);
 	}
 	getConfig(e) {
-		return e ? le(this.config, e) : this.config;
+		return e ? ue(this.config, e) : this.config;
 	}
 	configure(e) {
-		S(this.config, e, !0, !0);
+		x(this.config, e, !0, !0);
 	}
 	getState() {
 		let e = { ...this.state };
@@ -1723,7 +1727,7 @@ var Z = {
 		this.refreshPending = !1;
 		let e = this.state, t = this.findTargets(), n = e.activeDataset && this.matchRefreshDataset(t, e.activeDataset), r = this.origOrder;
 		this.indexTargets(t, n);
-		let i = p();
+		let i = f();
 		i.newOrder = this.targets, i.newContainerClassName = e.activeContainerClassName, i.newDataset = n, i.newSort = e.activeSort, i.newFilter = e.activeFilter;
 		let a = i.newSort;
 		if (a && (a.attribute || a.collection || a.order !== "asc")) {
@@ -1752,7 +1756,7 @@ var Z = {
 			i.show = this.targets.slice();
 			for (let e of this.targets) e.show();
 		}
-		this.state = this.buildState(i), this.dom.targets = this.state.targets, this.lastOperation = i, this.dom.container.classList.toggle(F(this.config.classNames, "container", this.config.classNames.modifierFailed), i.hasFailed);
+		this.state = this.buildState(i), this.dom.targets = this.state.targets, this.lastOperation = i, this.dom.container.classList.toggle(P(this.config.classNames, "container", this.config.classNames.modifierFailed), i.hasFailed);
 	}
 	matchRefreshDataset(e, t) {
 		let n = new Map(t.map((e) => [this.cache[String(e[this.config.data.uidKey])].dom.el, e])), r = new Set(n.keys());
@@ -1762,7 +1766,7 @@ var Z = {
 			let a = n.get(r);
 			if (a) return a;
 			let o = i.next();
-			if (e.length !== t.length || o.done) throw Error(L.errorDatasetPrerenderedMismatch());
+			if (e.length !== t.length || o.done) throw Error(I.errorDatasetPrerenderedMismatch());
 			return n.get(o.value);
 		});
 	}
@@ -1782,7 +1786,7 @@ var Z = {
 		this.controls.length = 0;
 		for (let t of this.targets) e && t.show(), t.unbindEvents();
 		let t = this.dom.container;
-		this.state?.activeContainerClassName && t.classList.remove(this.state.activeContainerClassName), this.config.layout.containerClassName && t.classList.remove(this.config.layout.containerClassName), t.classList.remove(F(this.config.classNames, "container", this.config.classNames.modifierFailed)), this.cache = Object.create(null), this.dom.container.id.match(/^MixItUp/) && this.dom.container.removeAttribute("id"), me(t);
+		this.state?.activeContainerClassName && t.classList.remove(this.state.activeContainerClassName), this.config.layout.containerClassName && t.classList.remove(this.config.layout.containerClassName), t.classList.remove(P(this.config.classNames, "container", this.config.classNames.modifierFailed)), this.cache = Object.create(null), this.dom.container.id.match(/^MixItUp/) && this.dom.container.removeAttribute("id"), he(t);
 	}
 }, $ = class {
 	constructor(e) {
@@ -1799,7 +1803,7 @@ var Z = {
 	}
 };
 // src/index.ts
-function _e(e) {
+function ve(e) {
 	let t = {
 		configure: e.configure.bind(e),
 		show: e.show.bind(e),
@@ -1828,24 +1832,24 @@ function _e(e) {
 	};
 	return Object.freeze(t);
 }
-function ve(e, t, n, r) {
+function ye(e, t, n, r) {
 	let i = n || window.document, a;
 	if (typeof e == "string") a = i.querySelectorAll(e);
-	else if (e && typeof e == "object" && D(e, i)) a = [e];
+	else if (e && typeof e == "object" && E(e, i)) a = [e];
 	else if (e && typeof e == "object" && "length" in e) a = e;
-	else throw Error(L.errorFactoryInvalidContainer());
-	if (a.length < 1) throw Error(L.errorFactoryContainerNotFound());
+	else throw Error(I.errorFactoryInvalidContainer());
+	if (a.length < 1) throw Error(I.errorFactoryContainerNotFound());
 	let o = [];
 	for (let e = 0; e < a.length; e++) {
 		let i = a[e];
 		if (e > 0 && !r) break;
 		let s;
-		i.id ? s = i.id : (s = "MixItUp" + M(), i.id = s);
+		i.id ? s = i.id : (s = "MixItUp" + j(), i.id = s);
 		let c = W.get(i);
-		c ? (!t || t && t.debug && t.debug.showWarnings !== !1) && console.warn(L.warningFactoryPreexistingInstance()) : (c = new Q(), c.attach(i, n || i.ownerDocument, s, t), pe(i, c)), t && t.debug && t.debug.enable ? o.push(c) : o.push(_e(c));
+		c ? (!t || t && t.debug && t.debug.showWarnings !== !1) && console.warn(I.warningFactoryPreexistingInstance()) : (c = new Q(), c.attach(i, n || i.ownerDocument, s, t), me(i, c)), t && t.debug && t.debug.enable ? o.push(c) : o.push(ve(c));
 	}
 	return r ? new $(o) : o[0];
 }
-export { $ as Collection, Q as Mixer, ve as default, L as messages, C as template };
+export { $ as Collection, Q as Mixer, ye as default, I as messages, S as template };
 
 //# sourceMappingURL=mixitup.js.map
