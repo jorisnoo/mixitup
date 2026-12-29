@@ -32,7 +32,8 @@
   },
   "overrides": {
     "@microsoft/api-extractor@7.60.1": {
-      "minimatch": "^11.0.8"
+      "minimatch": "^11.0.10",
+      "semver": "^7.8.6"
     }
   },
   "devDependencies": {
