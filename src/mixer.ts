@@ -2081,11 +2081,32 @@ export class Mixer implements MixitupMixer {
 
         // Finish validation and rendering before mutating the cache or the live DOM.
         // A failed update must leave the previous dataset ready for a retry.
-        for (const [id, data] of records) {
-            const target = this.cache[id];
-            if (!target || (this.config.data.dirtyCheck && !deepEquals(data, target.data))) {
-                rendered.set(id, renderTarget(this.config.render.target, this.dom.document!, data));
+        const reserved: { el: Element; parent: ParentNode; next: ChildNode | null }[] = [];
+        let staging: DocumentFragment | null = null;
+
+        try {
+            for (const [id, data] of records) {
+                const target = this.cache[id];
+                if (target && (!this.config.data.dirtyCheck || deepEquals(data, target.data))) continue;
+
+                const el = renderTarget(this.config.render.target, this.dom.document!, data);
+                const parent = el.parentNode;
+
+                // A renderer may take the first spare from a detached pool on each call.
+                if (parent && !el.isConnected && !this.dom.container!.contains(el)) {
+                    reserved.push({ el, parent, next: el.nextSibling });
+                    staging ??= this.dom.document!.createDocumentFragment();
+                    staging.appendChild(el);
+                }
+
+                rendered.set(id, el);
             }
+        } catch (error) {
+            // Restore later siblings first, since they may also have been reserved.
+            for (const { el, parent, next } of reserved.reverse()) {
+                parent.insertBefore(el, next?.parentNode === parent ? next : null);
+            }
+            throw error;
         }
 
         for (const [id, data] of records) {

@@ -452,7 +452,7 @@ function L(e, t, n) {
 	let r = e(n);
 	if (typeof r == "string") {
 		let e = t.createElement("div");
-		if (e.innerHTML = r, e.firstElementChild) return e.firstElementChild;
+		if (e.innerHTML = r, e.firstElementChild) return e.removeChild(e.firstElementChild);
 	} else if (E(r, t)) return r;
 	throw TypeError(I.errorDatasetInvalidTarget());
 }
@@ -1572,19 +1572,31 @@ var Z = {
 			if (i.has(n)) throw Error(I.errorDatasetDuplicateUid({ uid: n }));
 			i.set(n, t);
 		}
-		for (let [e, t] of i) {
-			let n = this.cache[e];
-			(!n || this.config.data.dirtyCheck && !k(t, n.data)) && a.set(e, L(this.config.render.target, this.dom.document, t));
+		let c = [], l = null;
+		try {
+			for (let [e, t] of i) {
+				let n = this.cache[e];
+				if (n && (!this.config.data.dirtyCheck || k(t, n.data))) continue;
+				let r = L(this.config.render.target, this.dom.document, t), i = r.parentNode;
+				i && !r.isConnected && !this.dom.container.contains(r) && (c.push({
+					el: r,
+					parent: i,
+					next: r.nextSibling
+				}), l ??= this.dom.document.createDocumentFragment(), l.appendChild(r)), a.set(e, r);
+			}
+		} catch (e) {
+			for (let { el: e, parent: t, next: n } of c.reverse()) t.insertBefore(e, n?.parentNode === t ? n : null);
+			throw e;
 		}
 		for (let [t, c] of i) {
 			let i = this.cache[t], l = a.get(t);
 			i ? l && (i.data = c, l !== i.dom.el && (i.isInDom && (i.unbindEvents(), this.dom.parent.replaceChild(l, i.dom.el)), i.isShown || (l.style.display = "none"), i.dom.el = l, i.isInDom && i.bindEvents())) : (i = new R(), i.init(l, this, c), i.hide()), i.isInDom ? (s = i.dom.el.nextElementSibling, n.push(t), o &&= (o.lastElementChild && o.appendChild(this.dom.document.createTextNode(" ")), this.insertDatasetFrag(o, i.dom.el, r), null)) : (o ||= this.dom.document.createDocumentFragment(), o.lastElementChild && o.appendChild(this.dom.document.createTextNode(" ")), o.appendChild(i.dom.el), i.isInDom = !0, i.unbindEvents(), i.bindEvents(), i.hide(), e.toShow.push(i), r.push(i)), e.show.push(i);
 		}
 		o && (s ||= this.config.layout.siblingAfter, s && o.appendChild(this.dom.document.createTextNode(" ")), this.insertDatasetFrag(o, s, r));
-		let c = new Set(e.show);
+		let u = new Set(e.show);
 		for (let n of e.startDataset) {
 			let r = String(n[this.config.data.uidKey]), i = this.cache[r];
-			c.has(i) ? t.push(r) : (e.hide.push(i), e.toHide.push(i), e.toRemove.push(i));
+			u.has(i) ? t.push(r) : (e.hide.push(i), e.toHide.push(i), e.toRemove.push(i));
 		}
 		O(t, n) || (e.willSort = !0);
 	}

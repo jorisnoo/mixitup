@@ -15,7 +15,7 @@ export function renderTarget(render: ConfigRender['target'], doc: Document, data
     if (typeof output === 'string') {
         const temp = doc.createElement('div');
         temp.innerHTML = output;
-        if (temp.firstElementChild) return temp.firstElementChild;
+        if (temp.firstElementChild) return temp.removeChild(temp.firstElementChild);
     } else if (isElement(output, doc)) {
         return output;
     }
