@@ -20,6 +20,9 @@
     "type": "git",
     "url": "https://github.com/jorisnoo/mixitup/"
   },
+  "engines": {
+    "node": "^26.0.0"
+  },
   "scripts": {
     "build": "vite build",
     "check:types": "tsc --noEmit && tsc -p tests/types",
@@ -29,7 +32,8 @@
   },
   "overrides": {
     "@microsoft/api-extractor@7.60.1": {
-      "minimatch": "^11.0.8"
+      "minimatch": "^11.0.10",
+      "semver": "^7.8.6"
     }
   },
   "devDependencies": {
