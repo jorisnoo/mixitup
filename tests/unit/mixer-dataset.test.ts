@@ -58,6 +58,137 @@ describe('mixitup()', () => {
 });
 
 describe('mixitup.Mixer', () => {
+    it.each([false, true])('keeps pooled rows distinct after removal (queued: %s)', async queued => {
+        const container = dom.getEmptyContainer();
+        const pool = document.createDocumentFragment();
+        const spare = document.createElement('div');
+        pool.append(spare);
+        const mixer = mixitup(container, {
+            data: { uidKey: 'id' },
+            debug: { fauxAsync: queued },
+            animation: { duration: 1 },
+            render: { target: data => {
+                const el = (pool.firstElementChild as HTMLElement | null) || document.createElement('div');
+                el.className = 'mix';
+                el.textContent = String(data.name);
+                return el;
+            } },
+        });
+        const alice = { id: 1, name: 'Alice' };
+        const bob = { id: 2, name: 'Bob' };
+        const start = queued ? mixer.dataset([]) : null;
+        const [, state] = await Promise.all([start, mixer.dataset([alice, bob])]);
+        expect(state.show[0]).toBe(spare);
+        expect(state.show.map(el => el.textContent)).toEqual(['Alice', 'Bob']);
+        expect(Array.from(container.children)).toEqual(state.show);
+
+        const remaining = await mixer.dataset([bob]);
+        expect(container.children).toHaveLength(1);
+        expect(container.firstElementChild).toBe(state.show[1]);
+        expect(remaining.show).toEqual([state.show[1]]);
+        mixer.destroy();
+    });
+
+    it('restores spare rows in order after a failed render and reuses them on retry', async () => {
+        const container = dom.getEmptyContainer();
+        const original = document.createElement('div');
+        original.className = 'mix';
+        container.append(original);
+        const pool = document.createDocumentFragment();
+        const first = document.createElement('div');
+        const second = document.createElement('div');
+        const tail = document.createTextNode(' ');
+        pool.append(first, second, tail);
+        const mixer = mixitup(container, {
+            load: { dataset: [{ id: 1, name: 'Original' }] },
+            data: { uidKey: 'id', dirtyCheck: true },
+            render: { target: data => {
+                if (data.fail) throw new Error('render failed');
+                const el = pool.firstElementChild as HTMLElement;
+                el.className = 'mix';
+                el.textContent = String(data.name);
+                return el;
+            } },
+        });
+        const rows = [{ id: 1, name: 'Alice' }, { id: 2, name: 'Bob' }];
+        expect(() => mixer.dataset([...rows, { id: 3, fail: true }])).toThrow('render failed');
+        expect(container.firstElementChild).toBe(original);
+        expect(pool.firstChild).toBe(first);
+        expect(first.nextSibling).toBe(second);
+        expect(second.nextSibling).toBe(tail);
+
+        const state = await mixer.dataset(rows);
+        expect(state.show[0]).toBe(first);
+        expect(state.show[1]).toBe(second);
+        expect(state.show.map(el => el.textContent)).toEqual(['Alice', 'Bob']);
+        expect(Array.from(container.children)).toEqual(state.show);
+        mixer.destroy();
+    });
+
+    it('leaves an existing row in a detached grid when the renderer returns it again', async () => {
+        const container = dom.getEmptyContainer();
+        const row = document.createElement('div');
+        row.className = 'mix';
+        container.append(row);
+        const mixer = mixitup(container, {
+            load: { dataset: [{ id: 1 }] },
+            data: { uidKey: 'id', dirtyCheck: true },
+            render: { target: () => row },
+        });
+
+        await mixer.dataset([{ id: 1, changed: true }]);
+        expect(container.firstElementChild).toBe(row);
+        mixer.destroy();
+    });
+
+    it.each([
+        ['a duplicate ID', { id: 2 }, /UIDs must be unique/],
+        ['a missing ID', {}, /UID key/],
+        ['a renderer error', { id: 3, fail: true }, /render failed/],
+        ['empty markup', { id: 3, empty: true }, /must return an element/],
+    ] as const)('discards new items after %s so a retry renders the corrected data', async (_, bad, error) => {
+        const container = dom.getEmptyContainer();
+        const mixer = mixitup(container, {
+            data: { uidKey: 'id' },
+            render: { target: data => {
+                if (data.fail) throw new Error('render failed');
+                return data.empty ? '' : `<div class="mix">${data.label}</div>`;
+            } },
+        });
+        const first = { id: 1, label: 'first' };
+        const initial = await mixer.dataset([first]);
+        expect(() => mixer.dataset([first, { id: 2, label: 'stale' }, bad])).toThrow(error);
+        expect(Array.from(container.children)).toEqual(initial.targets);
+        const state = await mixer.dataset([first, { id: 2, label: 'corrected' }]);
+        expect(state.show.map(el => el.textContent)).toEqual(['first', 'corrected']);
+        expect(Array.from(container.children)).toEqual(state.show);
+        expect(mixer.isMixing()).toBe(false);
+        mixer.destroy();
+    });
+
+    it('keeps existing nodes and their data intact when a later render fails', async () => {
+        const container = dom.getEmptyContainer();
+        const mixer = mixitup(container, {
+            data: { uidKey: 'id', dirtyCheck: true },
+            render: { target: data => {
+                if (data.fail) throw new Error('render failed');
+                return `<div class="mix">${data.label}</div>`;
+            } },
+        });
+        const original = { id: 1, label: 'original' };
+        const inserted = { id: 2, label: 'new' };
+        const changed = { id: 1, label: 'changed' };
+        const [node] = (await mixer.dataset([original])).show;
+        expect(() => mixer.dataset([inserted, changed, { id: 3, fail: true }])).toThrow('render failed');
+        expect(container.firstElementChild).toBe(node);
+        expect(container.children).toHaveLength(1);
+        expect(mixer.getState().activeDataset).toEqual([original]);
+        const state = await mixer.dataset([inserted, changed]);
+        expect(state.show.map(el => el.textContent)).toEqual(['new', 'changed']);
+        expect(Array.from(container.children)).toEqual(state.show);
+        mixer.destroy();
+    });
+
     it('supports reserved property names as dataset identifiers without mistaking them for duplicates', async () => {
         const mixer = mixitup(dom.getEmptyContainer(), {
             data: { uidKey: 'id' },

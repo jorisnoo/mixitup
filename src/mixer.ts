@@ -28,7 +28,7 @@ import {
     createCommandChangeLayout,
     createCommandMultimix,
 } from './types/commands';
-import { Target } from './target';
+import { Target, renderTarget } from './target';
 import { Control, controls } from './control';
 import { controlDefinitions } from './control-definition';
 import { fire } from './events';
@@ -2056,7 +2056,8 @@ export class Mixer implements MixitupMixer {
         const persistantStartIds: string[] = [];
         const persistantNewIds: string[] = [];
         const insertedTargets: Target[] = [];
-        const uids = new Set<string>();
+        const records = new Map<string, Record<string, unknown>>();
+        const rendered = new Map<string, Element>();
         let frag: DocumentFragment | null = null;
         let nextEl: Element | null = null;
 
@@ -2070,42 +2071,71 @@ export class Mixer implements MixitupMixer {
             }
 
             const id = String(uid);
-            if (uids.has(id)) {
+            if (records.has(id)) {
                 throw new Error((messages.errorDatasetDuplicateUid as Function)({
                     uid: id,
                 }));
             }
-            uids.add(id);
+            records.set(id, data);
+        }
 
+        // Finish validation and rendering before mutating the cache or the live DOM.
+        // A failed update must leave the previous dataset ready for a retry.
+        const reserved: { el: Element; parent: ParentNode; next: ChildNode | null }[] = [];
+        let staging: DocumentFragment | null = null;
+
+        try {
+            for (const [id, data] of records) {
+                const target = this.cache[id];
+                if (target && (!this.config.data.dirtyCheck || deepEquals(data, target.data))) continue;
+
+                const el = renderTarget(this.config.render.target, this.dom.document!, data);
+                const parent = el.parentNode;
+
+                // A renderer may take the first spare from a detached pool on each call.
+                if (parent && !el.isConnected && !this.dom.container!.contains(el)) {
+                    reserved.push({ el, parent, next: el.nextSibling });
+                    staging ??= this.dom.document!.createDocumentFragment();
+                    staging.appendChild(el);
+                }
+
+                rendered.set(id, el);
+            }
+        } catch (error) {
+            // Restore later siblings first, since they may also have been reserved.
+            for (const { el, parent, next } of reserved.reverse()) {
+                parent.insertBefore(el, next?.parentNode === parent ? next : null);
+            }
+            throw error;
+        }
+
+        for (const [id, data] of records) {
             let target = this.cache[id];
+            const el = rendered.get(id);
 
-            if (target instanceof Target) {
-                if (this.config.data.dirtyCheck && !deepEquals(data, target.data)) {
-                    const el = target.render(data);
+            if (!target) {
+                target = new Target();
+                target.init(el!, this, data);
+                target.hide();
+            } else if (el) {
+                target.data = data;
 
-                    target.data = data;
+                if (el !== target.dom.el) {
+                    if (target.isInDom) {
+                        target.unbindEvents();
+                        this.dom.parent!.replaceChild(el, target.dom.el!);
+                    }
 
-                    if (el !== target.dom.el) {
-                        if (target.isInDom) {
-                            target.unbindEvents();
-                            this.dom.parent!.replaceChild(el, target.dom.el!);
-                        }
+                    if (!target.isShown) {
+                        (el as HTMLElement).style.display = 'none';
+                    }
 
-                        if (!target.isShown) {
-                            (el as HTMLElement).style.display = 'none';
-                        }
+                    target.dom.el = el;
 
-                        target.dom.el = el;
-
-                        if (target.isInDom) {
-                            target.bindEvents();
-                        }
+                    if (target.isInDom) {
+                        target.bindEvents();
                     }
                 }
-            } else {
-                target = new Target();
-                target.init(null, this, data);
-                target.hide();
             }
 
             if (!target.isInDom) {

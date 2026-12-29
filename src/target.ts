@@ -1,9 +1,27 @@
 import type { TargetDom } from './types/dom';
+import type { ConfigRender } from './types/config';
 import type { StyleData, TransformData, IMoveData } from './types/style-data';
 import type { Operation } from './operation';
 import { features } from './features';
 import { isElement } from './helpers';
 import { messages } from './messages';
+
+export function renderTarget(render: ConfigRender['target'], doc: Document, data: Record<string, unknown>): Element {
+    if (typeof render !== 'function') {
+        throw new TypeError((messages.errorDatasetRendererNotSet as Function)());
+    }
+
+    const output = render(data);
+    if (typeof output === 'string') {
+        const temp = doc.createElement('div');
+        temp.innerHTML = output;
+        if (temp.firstElementChild) return temp.removeChild(temp.firstElementChild);
+    } else if (isElement(output, doc)) {
+        return output;
+    }
+
+    throw new TypeError((messages.errorDatasetInvalidTarget as Function)());
+}
 
 export class Target {
     id: string = '';
@@ -51,26 +69,7 @@ export class Target {
     }
 
     render(data: Record<string, unknown>): Element {
-        const render = this.mixer.config.render.target;
-
-        if (typeof render !== 'function') {
-            throw new TypeError(
-                (messages.errorDatasetRendererNotSet as Function)()
-            );
-        }
-
-        const output = render(data);
-
-        if (output && typeof output === 'object' && isElement(output, this.mixer.dom.document)) {
-            return output as Element;
-        } else if (typeof output === 'string') {
-            const temp = this.mixer.dom.document.createElement('div');
-            temp.innerHTML = output;
-
-            return temp.firstElementChild!;
-        }
-
-        return output as Element;
+        return renderTarget(this.mixer.config.render.target, this.mixer.dom.document, data);
     }
 
     cacheDom(el: Element): void {
