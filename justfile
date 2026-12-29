@@ -20,3 +20,9 @@ test:
 
 # Run all checks
 check: test
+
+# Run the checks GitHub runs, with the installed dependencies
+verify:
+    npm run check
+    # The committed dist must match the source
+    git diff --exit-code -- dist
