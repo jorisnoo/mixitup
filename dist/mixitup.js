@@ -985,7 +985,7 @@ var Z = {
 			}
 			this.dom.parent = this.dom.targets[0].parentElement === this.dom.container ? this.dom.container : this.dom.targets[0].parentElement;
 		}
-		this.origOrder = this.targets;
+		this.origOrder = this.targets.slice();
 	}
 	initControls(e) {
 		let t;
@@ -1052,20 +1052,20 @@ var Z = {
 		let t = e.sortString;
 		return e.next && (t += " " + this.buildSortString(e.next)), t;
 	}
-	insertTargets(e, t) {
+	insertTargets(e) {
 		e.index === void 0 && (e.index = 0);
-		let n = this.getNextSibling(e.index, e.sibling, e.position), r = this.dom.document.createDocumentFragment(), i;
-		if (i = n ? ae(n, this.config.selectors.target) : this.targets.length, e.collection) {
-			let t = new Set(this.dom.targets);
-			for (let n of e.collection) {
-				if (t.has(n)) throw Error(L.errorInsertPreexistingElement());
-				if (n.style.display = "none", r.appendChild(n), r.appendChild(this.dom.document.createTextNode(" ")), !D(n, this.dom.document) || !n.matches(this.config.selectors.target)) continue;
+		let t = this.getNextSibling(e.index, e.sibling, e.position), n = this.dom.document.createDocumentFragment(), r;
+		if (r = t ? ae(t, this.config.selectors.target) : this.targets.length, e.collection) {
+			let i = new Set(this.dom.targets);
+			for (let t of e.collection) if (i.has(t)) throw Error(L.errorInsertPreexistingElement());
+			let a = e.sibling ? this.origOrder.findIndex((t) => t.dom.el === e.sibling) : -1, o = a < 0 ? r : a + +(e.position === "after");
+			for (let t of e.collection) {
+				if (t.style.display = "none", n.appendChild(t), n.appendChild(this.dom.document.createTextNode(" ")), !D(t, this.dom.document) || !t.matches(this.config.selectors.target)) continue;
 				let e = new R();
-				e.init(n, this), e.isInDom = !0, this.targets.splice(i, 0, e), i++;
+				e.init(t, this), e.isInDom = !0, this.targets.splice(r, 0, e), this.origOrder.splice(o, 0, e), r++, o++;
 			}
-			this.dom.parent.insertBefore(r, n);
+			this.dom.parent.insertBefore(n, t);
 		}
-		t.startOrder = this.origOrder = this.targets;
 	}
 	getNextSibling(e, t, n) {
 		let r = null;
@@ -1204,10 +1204,10 @@ var Z = {
 			activeDataset: e.newDataset,
 			activeContainerClassName: e.newContainerClassName,
 			hasFailed: e.hasFailed,
-			totalTargets: this.targets.length,
-			totalShow: e.show.length,
-			totalHide: e.hide.length,
-			totalMatching: e.matching.length,
+			totalTargets: t.length,
+			totalShow: r.length,
+			totalHide: i.length,
+			totalMatching: n.length,
 			triggerElement: e.triggerElement,
 			targets: t,
 			show: r,
@@ -1402,11 +1402,11 @@ var Z = {
 		for (let t of e.toHide) t.cleanUp(), t.hide();
 		if (e.willSort && this.printSort(!1, e), this.dom.parent.style.transition = "", this.dom.parent.style.height = "", this.dom.parent.style.width = "", this.dom.parent.style.overflow = "", this.dom.parent.style.perspective = "", this.dom.parent.style.perspectiveOrigin = "", e.willChangeLayout && (e.startContainerClassName && this.dom.container.classList.remove(e.startContainerClassName), e.newContainerClassName && this.dom.container.classList.add(e.newContainerClassName)), e.toRemove.length) {
 			let t = new Set(e.toRemove);
-			q(this.targets, (n) => {
-				if (!t.has(n)) return !1;
-				let r = n.dom.el.previousSibling, i = n.dom.el.nextSibling;
-				return r && r.nodeName === "#text" && i && i.nodeName === "#text" && O(r), e.willSort || n.dom.el.remove(), n.unbindEvents(), n.isInDom = !1, !0;
-			}), this.origOrder = this.targets;
+			q(this.targets, (e) => {
+				if (!t.has(e)) return !1;
+				let n = e.dom.el.previousSibling, r = e.dom.el.nextSibling;
+				return n && n.nodeName === "#text" && r && r.nodeName === "#text" && O(n), e.dom.el.remove(), e.unbindEvents(), e.isInDom = !1, !0;
+			}), e.newDataset ? this.origOrder = this.targets.slice() : q(this.origOrder, (e) => t.has(e));
 		}
 		e.willSort && (this.targets = e.newOrder), this.state = e.newState, this.lastOperation = e, this.dom.targets = this.state.targets;
 	}
@@ -1662,7 +1662,7 @@ var Z = {
 	}
 	getOperation(e, t = null) {
 		let n = e.sort, r = e.filter, i = e.changeLayout, a = e.remove, o = e.insert, s = p();
-		return s.id = M(), s.command = e, s.startState = this.state, s.triggerElement = t, this.isBusy ? (this.config.debug.showWarnings && console.warn(L.warningGetOperationInstanceBusy()), null) : (o && this.insertTargets(o, s), a && (s.toRemove = a.targets), s.startSort = s.newSort = this.state.activeSort, s.startOrder = s.newOrder = this.targets, n && (s.startSort = this.state.activeSort, s.newSort = n, s.willSort = this.willSortCheck(n, this.state.activeSort), s.willSort && this.sortOperation(s)), s.startFilter = this.state.activeFilter, s.newFilter = r || { ...s.startFilter }, s.newFilter.selector === "all" ? s.newFilter.selector = this.config.selectors.target : s.newFilter.selector === "none" && (s.newFilter.selector = ""), this.filterOperation(s), s.startContainerClassName = this.state.activeContainerClassName, i ? (s.newContainerClassName = i.containerClassName, s.newContainerClassName !== s.startContainerClassName && (s.willChangeLayout = !0)) : s.newContainerClassName = s.startContainerClassName, this.config.animation.enable && this.dom.document.defaultView && (this.getStartMixData(s), this.setInter(s), s.docState = N(this.dom.document), this.getInterMixData(s), this.setFinal(s), this.getFinalMixData(s), this.parseEffects(), s.hasEffect = this.hasEffect(), this.getTweenData(s)), s.willSort && (this.targets = s.newOrder), s.newState = this.buildState(s), s);
+		return s.id = M(), s.command = e, s.startState = this.state, s.triggerElement = t, this.isBusy ? (this.config.debug.showWarnings && console.warn(L.warningGetOperationInstanceBusy()), null) : (o && this.insertTargets(o), a && (s.toRemove = a.targets), s.startSort = s.newSort = this.state.activeSort, s.startOrder = s.newOrder = this.targets, n && (s.startSort = this.state.activeSort, s.newSort = n, s.willSort = this.willSortCheck(n, this.state.activeSort), s.willSort && this.sortOperation(s)), s.startFilter = this.state.activeFilter, s.newFilter = r || { ...s.startFilter }, s.newFilter.selector === "all" ? s.newFilter.selector = this.config.selectors.target : s.newFilter.selector === "none" && (s.newFilter.selector = ""), this.filterOperation(s), s.startContainerClassName = this.state.activeContainerClassName, i ? (s.newContainerClassName = i.containerClassName, s.newContainerClassName !== s.startContainerClassName && (s.willChangeLayout = !0)) : s.newContainerClassName = s.startContainerClassName, this.config.animation.enable && this.dom.document.defaultView && (this.getStartMixData(s), this.setInter(s), s.docState = N(this.dom.document), this.getInterMixData(s), this.setFinal(s), this.getFinalMixData(s), this.parseEffects(), s.hasEffect = this.hasEffect(), this.getTweenData(s)), s.willSort && (this.targets = s.newOrder), s.newState = this.buildState(s), s);
 	}
 	tween(e, t) {
 		t = Math.min(t, 1), t = Math.max(t, 0);
@@ -1700,7 +1700,7 @@ var Z = {
 	}
 	append(...e) {
 		let t = this.parseInsertArgs(e), n = t.command;
-		return this.insert(this.state.totalTargets, n.collection, t.animate, t.callback);
+		return this.insert(Infinity, n.collection, t.animate, t.callback);
 	}
 	remove(...e) {
 		let t = this.parseRemoveArgs(e);
