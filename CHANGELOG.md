@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.1.1] - 2026-12-29
+
+### Fixed
+
+- Projects on older Node.js versions can install the package again without a warning or, with strict engine checks, an error. The Node.js 26 requirement from 4.1.0 is gone; only developing the package itself needs that version.
+
 ## [4.1.0] - 2026-12-29
 
 ### Breaking
