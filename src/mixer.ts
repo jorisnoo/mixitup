@@ -326,7 +326,7 @@ export class Mixer implements MixitupMixer {
                 : this.dom.targets[0].parentElement as HTMLElement;
         }
 
-        this.origOrder = this.targets;
+        this.origOrder = this.targets.slice();
     }
 
     private initControls(root: Document): void {
@@ -504,7 +504,7 @@ export class Mixer implements MixitupMixer {
         return output;
     }
 
-    private insertTargets(command: CommandInsert, operation: Operation): void {
+    private insertTargets(command: CommandInsert): void {
         if (typeof command.index === 'undefined') command.index = 0;
 
         const nextSibling = this.getNextSibling(command.index, command.sibling, command.position);
@@ -519,12 +519,21 @@ export class Mixer implements MixitupMixer {
 
         if (command.collection) {
             const domTargets = new Set(this.dom.targets);
-
+            // Reject the whole batch before changing either order.
             for (const el of command.collection) {
                 if (domTargets.has(el)) {
                     throw new Error((messages.errorInsertPreexistingElement as Function)());
                 }
+            }
 
+            const referenceIndex = command.sibling
+                ? this.origOrder.findIndex(target => target.dom.el === command.sibling)
+                : -1;
+            let defaultIndex = referenceIndex < 0
+                ? insertionIndex
+                : referenceIndex + (command.position === 'after' ? 1 : 0);
+
+            for (const el of command.collection) {
                 (el as HTMLElement).style.display = 'none';
 
                 frag.appendChild(el);
@@ -538,13 +547,13 @@ export class Mixer implements MixitupMixer {
                 target.isInDom = true;
 
                 this.targets.splice(insertionIndex, 0, target);
+                this.origOrder.splice(defaultIndex, 0, target);
                 insertionIndex++;
+                defaultIndex++;
             }
 
             this.dom.parent!.insertBefore(frag, nextSibling);
         }
-
-        operation.startOrder = this.origOrder = this.targets as any;
     }
 
     private getNextSibling(idx: number, sibling?: Element | null, position?: string): Element | null {
@@ -938,10 +947,10 @@ export class Mixer implements MixitupMixer {
             activeDataset: operation.newDataset,
             activeContainerClassName: operation.newContainerClassName,
             hasFailed: operation.hasFailed,
-            totalTargets: this.targets.length,
-            totalShow: (operation.show as any[]).length,
-            totalHide: (operation.hide as any[]).length,
-            totalMatching: (operation.matching as any[]).length,
+            totalTargets: stateTargets.length,
+            totalShow: stateShow.length,
+            totalHide: stateHide.length,
+            totalMatching: stateMatching.length,
             triggerElement: operation.triggerElement,
             targets: stateTargets,
             show: stateShow,
@@ -1587,9 +1596,7 @@ export class Mixer implements MixitupMixer {
                     removeWhitespace(whitespaceBefore);
                 }
 
-                if (!operation.willSort) {
-                    target.dom.el!.remove();
-                }
+                target.dom.el!.remove();
 
                 target.unbindEvents();
                 target.isInDom = false;
@@ -1597,7 +1604,11 @@ export class Mixer implements MixitupMixer {
                 return true;
             });
 
-            this.origOrder = this.targets;
+            if (operation.newDataset) {
+                this.origOrder = this.targets.slice();
+            } else {
+                removeWhere(this.origOrder, target => toRemove.has(target));
+            }
         }
 
         if (operation.willSort) {
@@ -2345,7 +2356,7 @@ export class Mixer implements MixitupMixer {
         }
 
         if (insertCommand) {
-            this.insertTargets(insertCommand, operation);
+            this.insertTargets(insertCommand);
         }
 
         if (removeCommand) {
@@ -2491,7 +2502,8 @@ export class Mixer implements MixitupMixer {
         const parsed = this.parseInsertArgs(args);
         const cmd = parsed.command as CommandInsert;
 
-        return this.insert(this.state!.totalTargets, cmd.collection, parsed.animate, parsed.callback);
+        // Resolve the end against the live targets when a queued append runs.
+        return this.insert(Infinity, cmd.collection, parsed.animate, parsed.callback);
     }
 
     remove(...args: any[]): Promise<MixitupState> {
