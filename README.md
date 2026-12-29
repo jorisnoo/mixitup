@@ -207,6 +207,8 @@ Use the [Dataset API](./tutorials/using-the-dataset-api.md) when your applicatio
 
 ## Development
 
+Use Node.js 26 and run `npm ci` before building or testing.
+
 ### Building
 
 ```

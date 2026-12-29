@@ -16,7 +16,7 @@ npm ci
 npm run check
 ```
 
-Use Node 24 LTS. `npm ci` installs the locked development dependencies. CI and the release helper run the same `check` script: audit development dependencies, build the distribution, type-check the library and strict consumer examples, and run the DOM tests. CI also compares the rebuilt distribution with the committed files.
+Use Node.js 26. `npm ci` installs the locked development dependencies. CI and the release helper run the same `check` script: audit development dependencies, build the distribution, type-check the library and strict consumer examples, and run the DOM tests. CI also compares the rebuilt distribution with the committed files.
 
 API Extractor 7.60.1 pins an affected `minimatch` version (GHSA-g3hv-75wg-m249); the override selects the patched matcher for that extractor version only. Remove it once the extractor's own pin is fixed.
 
